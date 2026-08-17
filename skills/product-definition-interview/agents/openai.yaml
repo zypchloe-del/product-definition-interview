@@ -1,0 +1,6 @@
+interface:
+  display_name: "Product Definition Interview"
+  short_description: "Turn messy ideas into a confirmable product definition"
+  default_prompt: "Use $product-definition-interview to interview me about my product idea and produce a complete, correction-safe product definition before PRD or coding."
+policy:
+  allow_implicit_invocation: false
