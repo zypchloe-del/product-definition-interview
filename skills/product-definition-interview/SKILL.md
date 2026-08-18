@@ -20,7 +20,7 @@ description: Conduct a complete, multi-round interview with the person who has f
 | Risk prevented | Prevents lossy summaries, repeated questions, stale facts surviving corrections, isolated claims being mistaken for a closed journey, technically present features being mistaken for realized product value, agent proposals becoming requirements, ambiguous data/reset/required-choice semantics, premature PRDs, and unauthorized method-asset changes. | 防止总结漏项、重复提问、纠正后旧事实仍残留、把零散 Claim 误当成闭合旅程、把“功能存在”误当成“产品价值已经实现”、建议冒充需求、数据/重置/必选项语义混淆、过早写 PRD，以及未经授权修改方法资产。 |
 | Human decision needed | The Owner resolves material conflicts and explicitly confirms the consolidated candidate. The agent must first synthesize what can be derived without shifting its work back to the Owner. | 关键冲突由 Owner 决定，整合后的候选定义必须由 Owner 明确确认；Agent 应先完成可自行完成的归纳，不能把整理工作推回 Owner。 |
 | Origin | Generalized from repeated failures in dense Owner interviews; project-specific evidence stays outside generic execution logic. | 来源于密集 Owner 访谈中反复出现的问题，项目私有证据不进入通用执行逻辑。 |
-| Status | Local public preview derived from source v0.5; explicit invocation recommended; not published; runtime hardening in progress after isolated Codex and Claude Code tests. | 基于源版本 v0.5 的本地公开预览；建议显式调用；尚未发布；已完成隔离 Codex 与 Claude Code 测试，正在针对测试发现加固。 |
+| Status | Public v0.1.0; explicit invocation recommended; runtime-tested with fictional inputs in isolated Codex and Claude Code projects. | 已公开发布 v0.1.0；建议显式调用；已使用虚构输入在隔离的 Codex 与 Claude Code 项目中完成运行测试。 |
 
 ## Purpose
 

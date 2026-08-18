@@ -2,7 +2,11 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-在写 PRD、设计页面或开始开发之前，把零散、不断变化的产品想法整理成一份完整、可确认的产品定义。
+![产品定义采访：把混乱想法整理成可确认的产品定义](assets/social-preview.png)
+
+**一个开源的 Agent Skill：在写 PRD、设计页面或开始开发之前，把零散、不断变化的产品想法整理成一份完整、可确认的产品定义。**
+
+适合有权决定产品方向的创始人、产品负责人、产品经理和独立开发者。你不需要懂得怎样写一大段专业提示词，只需要像平时一样说出自己的想法。
 
 ## 它解决什么问题
 
@@ -12,22 +16,86 @@
 
 这个 Skill 就像一个耐心的产品采访助手：它会先整理清楚你已经说过什么、哪些想法后来改了、还有哪些关键问题没有决定，再通过一轮轮简短提问，帮你把整个产品想明白。只有当你确认“这就是我真正想做的产品”以后，才会进入 PRD、设计或开发。
 
-## 快速使用
+## 使用它会有什么不同
 
-显式调用 Skill，然后像平时一样说话，不需要自己编写复杂提示词：
+这里不是说普通 Agent 对话一定会失败，而是说明每次调用这个 Skill 时，它都会强制执行哪些规则。
+
+| 普通的自由对话可能出现 | 这个 Skill 会强制要求 |
+|---|---|
+| 还没听完整就开始总结 | 先保留所有会影响产品的重要陈述 |
+| 把旧决定和后来的纠正混在一起 | 明确区分“当前有效”和“已经被替代” |
+| 一次抛出很长的产品问卷 | 每轮只问一小组真正影响产品的问题 |
+| 把 Agent 自己的建议写成用户需求 | 分开记录用户确认、Agent 建议、假设和未决问题 |
+| 只有功能列表，没有完整使用过程 | 补齐进入、操作、成功、失败恢复、退出和再次进入 |
+| 需求还没确认就开始写 PRD 或代码 | 先让产品负责人明确确认一份当前产品定义 |
+
+## 安装
+
+仓库里只有一份可移植的 Agent Skill 文件夹，并已在 Codex 和 Claude Code 中做过运行测试。其他兼容 Agent Skills 的工具也可能使用同一个文件夹，但安装位置和调用方式可能不同。
+
+### Codex：最简单的安装方法
+
+把下面这句话直接发给 Codex：
+
+```text
+$skill-installer install https://github.com/zypchloe-del/product-definition-interview/tree/main/skills/product-definition-interview
+```
+
+安装后重启一次 Codex，然后使用 `$product-definition-interview` 调用。
+
+### Claude Code：安装到当前项目
+
+在项目目录里运行：
+
+```bash
+git clone --depth 1 https://github.com/zypchloe-del/product-definition-interview.git product-definition-interview-repo
+mkdir -p .claude/skills
+cp -R product-definition-interview-repo/skills/product-definition-interview .claude/skills/
+```
+
+使用 `/product-definition-interview` 调用。如果 Claude Code 启动时还没有 `.claude/skills/` 文件夹，安装后重启一次即可。
+
+### 手动安装或其他兼容 Agent
+
+把仓库中的这个完整文件夹复制到对应 Agent 支持的 Skill 位置：
+
+```text
+skills/product-definition-interview/
+```
+
+常见的项目级位置：
+
+```text
+# Codex
+.agents/skills/product-definition-interview/
+
+# Claude Code
+.claude/skills/product-definition-interview/
+```
+
+## 60 秒试用
+
+安装以后，根据你使用的 Agent，复制下面对应的内容。
+
+### 在 Codex 中
 
 ```text
 Use $product-definition-interview.
 
-我有一个产品想法，但现在比较乱。请先采访我，帮我整理成完整的产品定义，暂时不要写 PRD 或代码。
+我想做一个帮助自由设计师整理客户沟通结果的工具。客户电话结束以后，重要决定和待办经常丢失，但我不想做会议录音，也不想做一个很重的项目管理工具。我想过用 AI 自动分类和搜索，但账号、数据保存以及 AI 不可用时怎么办，我都还没决定。请先采访我，不要开始写 PRD 或代码。
 ```
 
-也可以直接提供已有笔记：
+### 在 Claude Code 中
 
 ```text
-Use $product-definition-interview 阅读这些笔记，保留里面的决定和纠正，
-只问仍然真正影响产品的问题，并整理成一份可以让我确认的产品定义。
+/product-definition-interview
+
+我想做一个帮助自由设计师整理客户沟通结果的工具。客户电话结束以后，重要决定和待办经常丢失，但我不想做会议录音，也不想做一个很重的项目管理工具。我想过用 AI 自动分类和搜索，但账号、数据保存以及 AI 不可用时怎么办，我都还没决定。请先采访我，不要开始写 PRD 或代码。
 ```
+
+第一次回复应该先判断采访模式，告诉你它目前理解了什么，区分已经明确的内容和未决问题，然后只问下一小组问题。它不应该直接写 PRD 或开始开发。
+
+你也可以直接提供已有笔记，让它保留里面的决定和纠正，只问仍然真正影响产品的问题，并整理成一份可以确认的产品定义。
 
 ## 用户会经历什么
 
@@ -94,32 +162,6 @@ Skill 会明确区分：
 - **Full Interview**：从原始或不完整想法开始。
 - **Gap Audit**：检查已有材料、纠正和真正缺口。
 - **Resume Interview**：从保存状态和未决问题继续。
-
-## 安装
-
-仓库中的可移植 Skill 文件夹是：
-
-```text
-skills/product-definition-interview/
-```
-
-当前测试过的项目级安装位置：
-
-```text
-# Codex 项目级
-.agents/skills/product-definition-interview/
-
-# Claude Code 项目级
-.claude/skills/product-definition-interview/
-```
-
-Codex 当前仍可识别的用户级旧路径：
-
-```text
-~/.codex/skills/product-definition-interview/
-```
-
-Agent 的发现路径可能随版本变化。请把仓库里的同一个 Skill 文件夹复制或链接到对应 Agent 支持的位置。
 
 ## 测试结果
 

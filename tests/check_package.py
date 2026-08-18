@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+import struct
 import sys
 from pathlib import Path
 
@@ -15,6 +16,7 @@ REQUIRED_FILES = (
     ROOT / "LICENSE",
     ROOT / "README.md",
     ROOT / "README.zh-CN.md",
+    ROOT / "assets" / "social-preview.png",
     SKILL_ROOT / "SKILL.md",
     SKILL_ROOT / "agents" / "openai.yaml",
     SKILL_ROOT / "references" / "interview-regression-cases.md",
@@ -64,6 +66,22 @@ def main() -> int:
     license_text = (ROOT / "LICENSE").read_text(encoding="utf-8")
     if not license_text.startswith("MIT License\n"):
         errors.append("LICENSE is not MIT")
+
+    social_preview = ROOT / "assets" / "social-preview.png"
+    with social_preview.open("rb") as image_file:
+        header = image_file.read(24)
+    if header[:8] != b"\x89PNG\r\n\x1a\n":
+        errors.append("social preview is not a PNG")
+    elif len(header) < 24:
+        errors.append("social preview PNG header is incomplete")
+    else:
+        width, height = struct.unpack(">II", header[16:24])
+        if (width, height) != (1280, 640):
+            errors.append(
+                f"social preview must be 1280x640, got {width}x{height}"
+            )
+        if social_preview.stat().st_size >= 1_000_000:
+            errors.append("social preview must be under 1 MB")
 
     for path in ROOT.rglob("*"):
         if not path.is_file() or ".git" in path.parts:

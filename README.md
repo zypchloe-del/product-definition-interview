@@ -2,8 +2,14 @@
 
 [English](README.md) | [简体中文](README.zh-CN.md)
 
-Turn a messy, evolving product idea into a complete, confirmable product
-definition before writing a PRD, designing screens, or starting to code.
+![Product Definition Interview: from messy ideas to a confirmed product definition](assets/social-preview.png)
+
+**An open-source Agent Skill that turns a messy, evolving product idea into a
+complete, confirmable product definition before PRD, design, or code.**
+
+Built for founders, product owners, product managers, and independent builders
+who have the authority to decide what the product should be—but do not want to
+write a long expert prompt before every conversation with a coding agent.
 
 ## The problem
 
@@ -18,24 +24,103 @@ This skill interviews the person who owns the product decision, keeps the
 current truth traceable, closes the complete user journey, and stops for an
 explicit confirmation before PRD or implementation work begins.
 
-## Quick start
+## What changes
 
-Invoke the skill explicitly and speak naturally:
+This is not a claim that every unstructured agent conversation will fail. It is
+the behavior contract this Skill adds every time it is invoked.
+
+| An unstructured conversation can | This Skill requires |
+|---|---|
+| Summarize before the full idea is understood | Preserve material statements before narrowing |
+| Mix an old decision with its later correction | Separate `Current` from `Superseded` claims |
+| Ask a long discovery questionnaire | Ask one small, admitted question group at a time |
+| Turn an agent suggestion into an apparent requirement | Keep proposals, assumptions, and Owner-confirmed facts distinct |
+| Produce a feature list with gaps between the screens | Close the ordered user journey, including failure and return |
+| Move into PRD or code without a stable handoff | Stop for explicit confirmation of one current product definition |
+
+## Install
+
+The repository contains one portable Agent Skills folder and has been tested in
+Codex and Claude Code. Other Agent Skills-compatible tools may use the same
+folder, but their discovery paths and invocation syntax can differ.
+
+### Codex — easiest method
+
+Paste this into Codex chat:
+
+```text
+$skill-installer install https://github.com/zypchloe-del/product-definition-interview/tree/main/skills/product-definition-interview
+```
+
+Restart Codex after installation. Then invoke it with
+`$product-definition-interview`.
+
+### Claude Code — project installation
+
+Run these commands from your project directory:
+
+```bash
+git clone --depth 1 https://github.com/zypchloe-del/product-definition-interview.git product-definition-interview-repo
+mkdir -p .claude/skills
+cp -R product-definition-interview-repo/skills/product-definition-interview .claude/skills/
+```
+
+Invoke it with `/product-definition-interview`. If `.claude/skills/` did not
+exist when Claude Code started, restart Claude Code once.
+
+### Manual installation or another compatible agent
+
+Copy this exact folder into the skill location supported by your agent:
+
+```text
+skills/product-definition-interview/
+```
+
+Common project-level locations are:
+
+```text
+# Codex
+.agents/skills/product-definition-interview/
+
+# Claude Code
+.claude/skills/product-definition-interview/
+```
+
+## Try it in 60 seconds
+
+After installation, paste one of the following prompts.
+
+### In Codex
 
 ```text
 Use $product-definition-interview.
 
-I have a product idea, but it is still messy. Interview me and help me turn it
-into a complete product definition before we write a PRD or code.
+I want to build something for freelance designers after client calls. Important
+decisions and action items get lost, but I do not want a meeting recorder or a
+heavy project-management tool. I have ideas about AI sorting and search, but I
+have not decided accounts, storage, or what happens when AI is unavailable.
+Interview me before we write a PRD or code.
 ```
 
-You can also provide existing notes:
+### In Claude Code
 
 ```text
-Use $product-definition-interview to read these notes, preserve every decision
-and correction, ask only the questions that still matter, and produce a product
-definition I can confirm.
+/product-definition-interview
+
+I want to build something for freelance designers after client calls. Important
+decisions and action items get lost, but I do not want a meeting recorder or a
+heavy project-management tool. I have ideas about AI sorting and search, but I
+have not decided accounts, storage, or what happens when AI is unavailable.
+Interview me before we write a PRD or code.
 ```
+
+The first response should select an interview mode, show what is already
+understood, distinguish facts from open decisions, and ask only the next small
+question group. It should not write a PRD or begin implementation.
+
+You can also provide existing notes and ask the Skill to preserve every
+decision and correction, ask only what still matters, and produce a definition
+you can confirm.
 
 ## What the user experiences
 
@@ -114,32 +199,6 @@ or production readiness.
 - **Gap Audit** — inspect mature material and ask only about real gaps.
 - **Resume Interview** — continue from saved state and unresolved decisions.
 
-## Installation
-
-The portable skill folder is:
-
-```text
-skills/product-definition-interview/
-```
-
-Expected installation locations include:
-
-```text
-# Cross-agent project scope (recommended; supported by current Codex)
-.agents/skills/product-definition-interview/
-
-# Codex user scope (legacy path still recognized by current Codex)
-~/.codex/skills/product-definition-interview/
-
-# Claude Code, project-scoped
-.claude/skills/product-definition-interview/
-```
-
-Agent discovery paths change over time. The repository ships one portable
-`skills/product-definition-interview/` folder; users copy or symlink that exact
-folder into the location supported by their agent. Clean local tests confirmed
-project-level discovery in both Codex and Claude Code.
-
 ## Repository layout
 
 ```text
@@ -147,6 +206,7 @@ product-definition-interview/
 ├── LICENSE
 ├── README.md
 ├── README.zh-CN.md
+├── assets/social-preview.png
 ├── examples/
 ├── skills/product-definition-interview/
 └── tests/check_package.py
