@@ -33,6 +33,8 @@
 
 仓库里只有一份可移植的 Agent Skill 文件夹，并已在 Codex 和 Claude Code 中做过运行测试。其他兼容 Agent Skills 的工具也可能使用同一个文件夹，但安装位置和调用方式可能不同。
 
+也可以直接前往 **[AgentSkill.sh](https://agentskill.sh/@zypchloe-del/product-definition-interview)** 浏览并安装已发布版本。
+
 ### Codex：最简单的安装方法
 
 把下面这句话直接发给 Codex：

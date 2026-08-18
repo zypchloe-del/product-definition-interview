@@ -44,6 +44,9 @@ The repository contains one portable Agent Skills folder and has been tested in
 Codex and Claude Code. Other Agent Skills-compatible tools may use the same
 folder, but their discovery paths and invocation syntax can differ.
 
+You can also browse and install the published package on
+**[AgentSkill.sh](https://agentskill.sh/@zypchloe-del/product-definition-interview)**.
+
 ### Codex — easiest method
 
 Paste this into Codex chat:
